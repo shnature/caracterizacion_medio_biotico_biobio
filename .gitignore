@@ -1,0 +1,15 @@
+# Datos de origen: no se publican (procedencia documentada en el README)
+/Data/
+
+# Documentos internos
+/ARCHITECTURE.md
+/desarrollo_log.md
+/Especificaciones_visor_web.md
+/Especificaciones.txt
+/BASES_TEORICAS.md
+/especies_acuaticas_EIB.md
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

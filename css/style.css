@@ -1,0 +1,613 @@
+/* Estilos del visor EIB. Dirección visual, tokens y convenciones en DESIGN.md. */
+
+:root {
+  /* Papel y tinta. El croma se reserva a los datos; el chrome es tinta sobre papel. */
+  --color-bg: #F2F4EE;
+  --color-surface: #FBFCF8;
+  --color-ink: #16241B;
+  --color-ink-soft: #4A5A4D;
+  --color-line: #D5DCCF;
+  --color-rule: #B9C4B2;
+  --color-primary: #1E4D33;
+  --color-accent: #7C9473;
+  --color-focus: #2F6B46;
+  --color-band: #E1EADA;
+  --color-map-bg: #E6ECDF;
+  --color-record: #B4532A;
+  --color-presence: #12806F;
+  --gradient-viridis: linear-gradient(to right, #440154, #482878, #3E4989, #31688E, #26828E, #1F9E89, #35B779, #6ECE58, #B5DE2B, #FDE725);
+
+  /* Tipografía. Sin fuentes web: la identidad viene de la cursiva taxonómica,
+     los numerales tabulares y la escala, no de una familia descargada. */
+  --font-display: "Iowan Old Style", Palatino, Georgia, serif;
+  --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+  --text-2xs: 0.75rem;
+  --text-sm: 0.86rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+
+  /* Estructura. Sin radios decorativos ni sombras de tarjeta: filetes. */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --rule: 1px solid var(--color-rule);
+  --radius-control: 2px;
+  --header-height: 4.75rem;
+  --sidebar-width: 20rem;
+  --map-inset: 0.5rem;
+  --shadow-float: 0 1px 2px rgba(22, 36, 27, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Utilidad: texto solo para lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-sm);
+  top: -4rem;
+  background: var(--color-primary);
+  color: #fff;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-control);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-xs);
+}
+
+/* Encabezado */
+
+.site-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-md);
+  background: var(--color-surface);
+  border-bottom: var(--rule);
+}
+
+.site-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.site-title h1 {
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+/* Aviso de versión demostrativa */
+
+.demo-notice {
+  background: var(--color-band);
+  border-bottom: var(--rule);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  padding: 0.5rem var(--space-md);
+}
+
+.demo-notice strong {
+  color: var(--color-primary);
+}
+
+/* Estructura principal */
+
+.app-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--panel-left, var(--sidebar-width)) minmax(0, 1fr) var(--panel-right, var(--sidebar-width));
+  min-height: 0;
+  min-width: 0;
+}
+
+.app-layout.is-collapsed-left {
+  --panel-left: 0px;
+}
+
+.app-layout.is-collapsed-right {
+  --panel-right: 0px;
+}
+
+.sidebar--left {
+  grid-column: 1;
+}
+
+.map-panel {
+  grid-column: 2;
+}
+
+.sidebar--right {
+  grid-column: 3;
+}
+
+/* Barras laterales: marginalia reglada, sin tarjetas. */
+
+.sidebar {
+  background: var(--color-surface);
+  overflow-y: auto;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.sidebar--left {
+  border-right: var(--rule);
+}
+
+.sidebar--right {
+  border-left: var(--rule);
+}
+
+.app-layout.is-collapsed-left .sidebar--left,
+.app-layout.is-collapsed-right .sidebar--right {
+  display: none;
+}
+
+.panel {
+  padding-top: var(--space-sm);
+  border-top: var(--rule);
+  min-width: 0;
+}
+
+.panel:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.panel h2 {
+  font-size: var(--text-base);
+  color: var(--color-ink);
+  margin-bottom: var(--space-xs);
+}
+
+.panel-note {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+  margin-top: var(--space-xs);
+}
+
+/* Controles */
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.3rem 0;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.layer-item input[type="checkbox"],
+.layer-item input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-primary);
+  margin: 0;
+  flex: none;
+}
+
+.opacity-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.opacity-control input {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.select-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  min-width: 0;
+}
+
+.select-control select {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  padding: 0.3rem 0.4rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.fieldset legend {
+  padding: 0;
+}
+
+/* Leyenda */
+
+.legend-title {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: var(--space-sm);
+}
+
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-sm);
+}
+
+.legend-list li {
+  display: grid;
+  grid-template-columns: 0.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.legend-list li:first-child {
+  border-top: 0;
+}
+
+.legend-name {
+  min-width: 0;
+}
+
+.legend-count {
+  font-size: var(--text-2xs);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid rgba(22, 36, 27, 0.25);
+}
+
+.swatch--boundary {
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--color-primary);
+}
+
+.swatch--presence {
+  background: var(--color-presence);
+}
+
+.swatch--absence {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--color-accent);
+}
+
+.ramp {
+  margin-top: var(--space-xs);
+}
+
+.ramp-bar {
+  height: 0.5rem;
+  border: 1px solid rgba(22, 36, 27, 0.25);
+  background: var(--gradient-viridis);
+}
+
+.ramp-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.15rem;
+  font-size: var(--text-2xs);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ficha del ecosistema seleccionado */
+
+.info-list {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.info-list dt {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.info-list dd {
+  margin: 0 0 0.4rem;
+}
+
+.info-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.counter {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mapa: marco (neatline) y marginalia flotante */
+
+.map-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--map-inset);
+  background: var(--color-bg);
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-rule);
+}
+
+.map-controls {
+  position: absolute;
+  top: calc(var(--map-inset) + 0.6rem);
+  left: calc(var(--map-inset) + 0.6rem);
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.map-toolbar {
+  position: absolute;
+  top: calc(var(--map-inset) + 0.6rem);
+  right: calc(var(--map-inset) + 0.6rem);
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.button {
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.map-controls .button,
+.map-toolbar .button {
+  box-shadow: var(--shadow-float);
+}
+
+.button:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.button-zoom {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  font-size: 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.map-message {
+  padding: var(--space-md);
+  max-width: 34rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+/* Popup de registros */
+
+.maplibregl-popup-content {
+  border: 1px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.7rem;
+}
+
+.registro-popup {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  min-width: 13rem;
+}
+
+.registro-popup strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin-bottom: 0.2rem;
+}
+
+.registro-popup p {
+  margin: 0.15rem 0 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Pie de página */
+
+.site-footer {
+  font-size: var(--text-2xs);
+  color: var(--color-ink-soft);
+  padding: 0.4rem var(--space-md);
+  border-top: var(--rule);
+  background: var(--color-surface);
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  /* Apilado: el mapa va primero y los paneles quedan debajo, en orden de lectura.
+     El contenido manda sobre la altura del viewport y el pie queda al final. */
+  .app-layout {
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  .map-panel {
+    order: -1;
+  }
+
+  .map {
+    height: 60vh;
+  }
+
+  .sidebar--left,
+  .map-panel,
+  .sidebar--right {
+    grid-column: auto;
+  }
+
+  /* En pantalla estrecha las barras no se pliegan: el mapa queda entre ambas. */
+  .app-layout.is-collapsed-left .sidebar--left,
+  .app-layout.is-collapsed-right .sidebar--right {
+    display: flex;
+  }
+
+  .map-controls {
+    display: none;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: var(--rule);
+    overflow-y: visible;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .sidebar--right {
+    border-left: 0;
+    border-bottom: 0;
+    border-top: var(--rule);
+  }
+
+  .sidebar .panel {
+    flex: 1 1 16rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    height: auto;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .site-title h1 {
+    font-size: var(--text-lg);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .demo-notice,
+  .site-footer {
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caracterización del medio biótico: cuenca del río Biobío</title>
+  <meta name="description" content="Caracterización del medio biótico de la cuenca del río Biobío: ecosistemas, registros y distribución potencial de Especies de Interés para la Biodiversidad (EIB). Versión demostrativa.">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/maplibre-gl/maplibre-gl.js" defer></script>
+  <script src="js/data/aoi_cuenca.js" defer></script>
+  <script src="js/data/ecosistemas.js" defer></script>
+  <script src="js/data/registros_eib.js" defer></script>
+  <script src="js/data/distribucion_potencial.js" defer></script>
+  <script src="js/data/presencia_riqueza.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mapa">Ir al mapa</a>
+
+  <header class="site-header">
+    <div class="site-title">
+      <h1>Caracterización del medio biótico de la cuenca del río Biobío</h1>
+      <p class="site-subtitle">Especies de Interés para la Biodiversidad (EIB)</p>
+    </div>
+  </header>
+
+  <p class="demo-notice" role="note">
+    <strong>Versión demostrativa.</strong> 9 especies con distribución potencial modelada. Se excluyen las de ambiente
+    marino o costero (<em>Balaenoptera borealis</em> y <em>Calidris canutus</em>). El catálogo completo de EIB está en
+    modelación progresiva.
+  </p>
+
+  <div class="app-layout" id="app-layout">
+
+    <aside class="sidebar sidebar--left" id="sidebar-territorio" aria-label="Territorio: mapa base, capas y ecosistemas">
+
+      <section class="panel" aria-labelledby="titulo-base">
+        <h2 id="titulo-base">Mapa base</h2>
+        <label class="layer-item">
+          <input type="radio" name="mapa-base" value="terreno" checked>
+          <span>Terreno</span>
+        </label>
+        <label class="layer-item">
+          <input type="radio" name="mapa-base" value="satelite">
+          <span>Satelital</span>
+        </label>
+        <label class="layer-item">
+          <input type="radio" name="mapa-base" value="ninguno">
+          <span>Sin capa base</span>
+        </label>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-capas">
+        <h2 id="titulo-capas">Control de capas</h2>
+        <label class="layer-item">
+          <input type="checkbox" id="capa-cuenca" checked>
+          <span>Límite de la cuenca</span>
+        </label>
+        <label class="layer-item">
+          <input type="checkbox" id="capa-ecosistemas" checked>
+          <span>Ecosistemas (pisos vegetacionales)</span>
+        </label>
+        <div class="opacity-control">
+          <label for="opacidad-ecosistemas">Transparencia de ecosistemas</label>
+          <input type="range" id="opacidad-ecosistemas" min="0" max="1" step="0.05" value="0.6">
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-seleccion">
+        <h2 id="titulo-seleccion">Ecosistema seleccionado</h2>
+        <div class="select-control">
+          <label for="selector-ecosistema">Buscar por piso vegetacional</label>
+          <select id="selector-ecosistema"></select>
+        </div>
+        <p id="info-vacia" class="panel-note">Elija un ecosistema en el mapa o en la lista para ver su piso, formación y código.</p>
+        <dl class="info-list is-hidden" id="info-ecosistema">
+          <dt>Piso vegetacional</dt>
+          <dd id="info-nombre" class="info-name"></dd>
+          <dt>Formación</dt>
+          <dd id="info-formacion"></dd>
+          <dt>Código</dt>
+          <dd id="info-codigo"></dd>
+        </dl>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-leyenda">
+        <h2 id="titulo-leyenda">Leyenda</h2>
+        <ul class="legend-list">
+          <li>
+            <span class="swatch swatch--boundary" aria-hidden="true"></span>
+            <span class="legend-name">Límite de la cuenca</span>
+          </li>
+        </ul>
+        <p class="legend-title">Ecosistemas por formación</p>
+        <p class="panel-note">De menor a mayor altitud. La cifra indica cuántos pisos agrupa cada formación.</p>
+        <ul class="legend-list" id="leyenda-ecosistemas"></ul>
+      </section>
+
+    </aside>
+
+    <main class="map-panel" id="mapa">
+      <div class="map-controls">
+        <button type="button" class="button" id="toggle-territorio" aria-expanded="true" aria-controls="sidebar-territorio">Territorio</button>
+        <button type="button" class="button" id="toggle-especies" aria-expanded="true" aria-controls="sidebar-especies">Especies</button>
+      </div>
+
+      <div class="map-toolbar">
+        <button type="button" class="button button-zoom" id="zoom-in" aria-label="Acercar">+</button>
+        <button type="button" class="button button-zoom" id="zoom-out" aria-label="Alejar">−</button>
+        <button type="button" class="button" id="restaurar-vista">Restaurar vista</button>
+      </div>
+
+      <div class="map" id="mapa-canvas" role="region" aria-label="Mapa de la cuenca del río Biobío con ecosistemas"></div>
+    </main>
+
+    <aside class="sidebar sidebar--right" id="sidebar-especies" aria-label="Especies: registros y modelos">
+
+      <section class="panel" aria-labelledby="titulo-registros">
+        <h2 id="titulo-registros">Registros de especies</h2>
+        <label class="layer-item">
+          <input type="checkbox" id="capa-registros" checked>
+          <span>Mostrar registros</span>
+        </label>
+        <div class="select-control">
+          <label for="especie-registros">Especie</label>
+          <select id="especie-registros"></select>
+        </div>
+        <p class="panel-note" id="nota-criterios">Filtrar por criterio EIB. Una especie aparece si cumple al menos uno de los criterios marcados.</p>
+        <div role="group" aria-labelledby="nota-criterios">
+          <label class="layer-item">
+            <input type="checkbox" name="criterio" value="amenazada" checked>
+            <span>Amenazada</span>
+          </label>
+          <label class="layer-item">
+            <input type="checkbox" name="criterio" value="endemica" checked>
+            <span>Endémica</span>
+          </label>
+          <label class="layer-item">
+            <input type="checkbox" name="criterio" value="singular" checked>
+            <span>Singular</span>
+          </label>
+          <label class="layer-item">
+            <input type="checkbox" name="criterio" value="restringida" checked>
+            <span>Distribución restringida</span>
+          </label>
+          <label class="layer-item">
+            <input type="checkbox" name="criterio" value="cultural" checked>
+            <span>Valor cultural o emblemático</span>
+          </label>
+        </div>
+        <p class="panel-note counter" id="contador-registros" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-modelos">
+        <h2 id="titulo-modelos">Modelos potenciales</h2>
+        <fieldset class="fieldset">
+          <legend class="panel-note">Capa del modelo</legend>
+          <label class="layer-item">
+            <input type="radio" name="tipo-modelo" value="distribucion" checked>
+            <span>Distribución potencial (0 a 1)</span>
+          </label>
+          <label class="layer-item">
+            <input type="radio" name="tipo-modelo" value="presencia">
+            <span>Presencia potencial (umbral 0,35)</span>
+          </label>
+          <label class="layer-item">
+            <input type="radio" name="tipo-modelo" value="riqueza">
+            <span>Riqueza potencial</span>
+          </label>
+        </fieldset>
+        <div class="select-control" id="control-especie-modelo">
+          <label for="especie-distribucion">Especie</label>
+          <select id="especie-distribucion"></select>
+        </div>
+        <p class="panel-note" id="nota-modelo" aria-live="polite"></p>
+        <div id="leyenda-modelo"></div>
+      </section>
+
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    Sistema de referencia: WGS84 (EPSG:4326). Cuenca: clasificación de cuencas hidrográficas de Chile. Proyecto de portafolio demostrativo. Fuentes: GBIF, SIMBIO/MMA y pisos vegetacionales de Luebert y Pliscoff.
+  </footer>
+</body>
+</html>
