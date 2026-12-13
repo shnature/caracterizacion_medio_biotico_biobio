@@ -2,6 +2,8 @@
 
 Visor cartográfico demostrativo de las Especies de Interés para la Biodiversidad (EIB) de la cuenca del río Biobío: pisos vegetacionales, registros de presencia y modelos de distribución potencial, en una sola pantalla.
 
+**Demo:** <https://shnature.github.io/caracterizacion_medio_biotico_biobio/>
+
 ![Vista general del visor](docs/captura.png)
 
 ## Qué muestra
